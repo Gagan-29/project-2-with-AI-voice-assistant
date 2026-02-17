@@ -39,7 +39,7 @@ const cards = [
 
 function App() {
   return (
-    <div className="min-h-screen bg-black text-slate-200">
+    <div className="min-h-screen bg-slate-50 dark:bg-black text-slate-900 dark:text-slate-200 transition-colors duration-300">
       <div className="mx-auto flex max-w-6xl flex-col gap-10 px-6 py-12">
         <header className="flex flex-col gap-3">
           <p className="text-sm font-semibold uppercase tracking-wide text-amber-400">

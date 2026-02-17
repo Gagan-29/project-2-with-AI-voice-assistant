@@ -1,14 +1,7 @@
 @import "tailwindcss";
 
-:root {
-  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    sans-serif;
-  background-color: #000000;
-  color: #e2e8f0;
-}
-
-body {
-  margin: 0;
-  background-color: #000000;
-  color: #e2e8f0;
+/* Fallback/Debug styles to verify class application */
+:root.dark body {
+    background-color: #000000;
+    color: #e2e8f0;
 }

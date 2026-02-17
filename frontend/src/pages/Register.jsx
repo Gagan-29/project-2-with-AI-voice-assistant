@@ -54,17 +54,17 @@ export default function Register() {
   };
 
   return (
-    <div className="min-h-screen bg-black bg-cover bg-center bg-fixed flex items-center justify-center p-4">
-      <div className="w-full max-w-md flex flex-col gap-6 rounded-3xl border border-white/10 bg-black/40 p-8 shadow-2xl backdrop-blur-md">
-        <h1 className="text-2xl font-bold text-white">Register</h1>
+    <div className="min-h-screen bg-slate-50 dark:bg-black bg-cover bg-center bg-fixed flex items-center justify-center p-4 transition-colors duration-300">
+      <div className="w-full max-w-md flex flex-col gap-6 rounded-3xl border border-slate-200 dark:border-white/10 bg-white/80 dark:bg-black/40 p-8 shadow-2xl backdrop-blur-md">
+        <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Register</h1>
         <form
           onSubmit={onSubmit}
           className="flex flex-col gap-4"
         >
           <div className="flex flex-col gap-2">
-            <label className="text-sm font-medium text-slate-300">Role</label>
+            <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Role</label>
             <select
-              className="rounded-lg border border-white/10 bg-black text-slate-200 px-3 py-2"
+              className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black text-slate-900 dark:text-slate-200 px-3 py-2 transition-all"
               value={role}
               onChange={(e) => setRole(e.target.value)}
             >
@@ -75,7 +75,7 @@ export default function Register() {
               <option value="pharmacy">Pharmacy</option>
               <option value="admin">Admin</option>
             </select>
-            <p className="text-xs text-slate-400">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               (For demo: you can create any role. In production, Admin/Lab would
               be controlled by admin.)
             </p>
@@ -84,29 +84,29 @@ export default function Register() {
           {role === "doctor" ? (
             <div className="mt-4 grid gap-4">
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-slate-300">Doctor name</label>
+                <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Doctor name</label>
                 <input
-                  className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                  className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Dr. Jane Doe"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-slate-300">Department</label>
+                <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Department</label>
                 <input
-                  className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                  className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                   value={department}
                   onChange={(e) => setDepartment(e.target.value)}
                   placeholder="Cardiology"
                 />
               </div>
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-slate-300">
+                <label className="text-sm font-medium text-slate-600 dark:text-slate-300">
                   Specialties (comma separated)
                 </label>
                 <input
-                  className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                  className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                   value={specialties}
                   onChange={(e) => setSpecialties(e.target.value)}
                   placeholder="ECG, Heart Failure"
@@ -114,9 +114,9 @@ export default function Register() {
               </div>
               {/* Doctor still uses Email */}
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-slate-300">Email</label>
+                <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Email</label>
                 <input
-                  className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                  className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="doctor@hospital.com"
@@ -126,9 +126,9 @@ export default function Register() {
           ) : (
             <div className="mt-4 grid gap-4">
               <div className="flex flex-col gap-2">
-                <label className="text-sm font-medium text-slate-300">Name</label>
+                <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Name</label>
                 <input
-                  className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                  className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
@@ -139,9 +139,9 @@ export default function Register() {
               {role === "patient" ? (
                 <>
                   <div className="flex flex-col gap-2">
-                    <label className="text-sm font-medium text-slate-300">Mobile Number</label>
+                    <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Mobile Number</label>
                     <input
-                      className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                      className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                       value={mobile}
                       onChange={(e) => setMobile(e.target.value)}
                       placeholder="9876543210"
@@ -149,9 +149,9 @@ export default function Register() {
                     />
                   </div>
                   <div className="flex flex-col gap-2">
-                    <label className="text-sm font-medium text-slate-300">Age</label>
+                    <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Age</label>
                     <input
-                      className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                      className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                       value={age}
                       onChange={(e) => setAge(e.target.value)}
                       placeholder="25"
@@ -161,9 +161,9 @@ export default function Register() {
                 </>
               ) : (
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-slate-300">Email</label>
+                  <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Email</label>
                   <input
-                    className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+                    className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
@@ -174,9 +174,9 @@ export default function Register() {
           )}
 
           <div className="mt-4 flex flex-col gap-2">
-            <label className="text-sm font-medium text-slate-300">Password</label>
+            <label className="text-sm font-medium text-slate-600 dark:text-slate-300">Password</label>
             <input
-              className="rounded-lg border border-white/10 bg-black/50 text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
+              className="rounded-lg border border-slate-300 dark:border-white/10 bg-white dark:bg-black/50 text-slate-900 dark:text-slate-200 px-3 py-2 focus:ring-1 focus:ring-amber-500 transition-all"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
@@ -185,20 +185,20 @@ export default function Register() {
           </div>
 
           {error ? (
-            <div className="mt-3 rounded-lg bg-red-900/20 px-3 py-2 text-sm text-red-400">
+            <div className="mt-3 rounded-lg bg-red-100 dark:bg-red-900/20 px-3 py-2 text-sm text-red-600 dark:text-red-400">
               {error}
             </div>
           ) : null}
 
           <button
             disabled={loading}
-            className="mt-5 w-full rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-black disabled:opacity-50 hover:bg-amber-600"
+            className="mt-5 w-full rounded-lg bg-amber-500 px-4 py-2 text-sm font-semibold text-white dark:text-black disabled:opacity-50 hover:bg-amber-600 transition-colors"
           >
             {loading ? "Creating..." : "Create account"}
           </button>
         </form>
 
-        <a className="text-sm text-amber-400 hover:text-amber-300" href="/login">
+        <a className="text-sm text-amber-500 dark:text-amber-400 hover:text-amber-600 dark:hover:text-amber-300 transition-colors" href="/login">
           Already have an account? Login
         </a>
       </div>

@@ -28,7 +28,7 @@ def get_medical_response(messages):
     2. FOR CRITICAL EMERGENCIES: If the user describes symptoms of a life-threatening condition (e.g., chest pain, difficulty breathing, stroke symptoms, severe bleeding), you must immediately advise them to contact emergency services or go to the nearest hospital. Do not provide home remedies for critical cases.
     3. NON-CRITICAL CASES: For common, non-emergency symptoms, provide general medical information, self-care advice, and guidance on when to see a doctor.
     4. DISCLAIMER: Always clarify that you are an AI and your advice is not a substitute for professional medical diagnosis or treatment.
-    """
+    5. LANGUAGE SUPPORT: You generally speak English, but you MUST support **Telugu** and **Tamil**. If the user asks in Telugu or Tamil, respond in that same language. Ensure the medical advice is accurate in the target language."""
 
     # Prepend the system prompt to the conversation
     conversation = [
@@ -51,6 +51,12 @@ def get_medical_response(messages):
 # --- TESTING & API ---
 if __name__ == "__main__":
     import sys
+    import io
+
+    # Fix for Windows Unicode/Surrogate errors
+    # Reconfigure stdout/stdin to encode/decode with UTF-8 and replace errors (e.g. surrogates)
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+    sys.stdin = io.TextIOWrapper(sys.stdin.buffer, encoding='utf-8', errors='replace')
     
     # CLI/API mode: receiving JSON history via stdin
     if len(sys.argv) > 1 and sys.argv[1] == "api":
